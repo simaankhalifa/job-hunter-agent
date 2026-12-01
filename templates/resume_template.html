@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    @page {
+      size: A4;
+      margin: 0.4in 0.45in;
+    }
+    body {
+      font-family: "Calibri", "Arial", sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.28;
+      color: #111111;
+      margin: 0;
+      padding: 0;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .header h1 {
+      font-size: 16pt;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin: 0 0 2px 0;
+      text-transform: uppercase;
+    }
+    .header .sub {
+      font-size: 9pt;
+      margin: 0;
+    }
+    .header a {
+      color: #1155cc;
+      text-decoration: none;
+    }
+    .section-title {
+      font-size: 10.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-bottom: 1px solid #222222;
+      margin: 7px 0 4px 0;
+      padding-bottom: 1px;
+    }
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .bold { font-weight: 700; }
+    .italic { font-style: italic; }
+    .item-block { margin-bottom: 5px; }
+    .project-link {
+      font-size: 8.5pt;
+      color: #1155cc;
+      text-decoration: none;
+      margin-left: 6px;
+    }
+    ul {
+      margin: 2px 0 3px 16px;
+      padding: 0;
+    }
+    li { margin-bottom: 1.5px; }
+    .p-line { margin: 1.5px 0; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER (Static) -->
+  <div class="header">
+    <h1>MOHAMMED SIMAAN KHALIFA</h1>
+    <p class="sub">Bhatkal, Karnataka, India</p>
+    <p class="sub">
+      simaankhalifa@gmail.com | +918861727917 |
+      <a href="{{ linkedin_url }}">LinkedIn</a> |
+      <a href="{{ github_url }}">GitHub</a>
+    </p>
+  </div>
+
+  <!-- SUMMARY (Tailored by Gemini) -->
+  <div class="section-title">SUMMARY</div>
+  <p style="margin: 0 0 4px 0;">{{ tailored_summary }}</p>
+
+  <!-- EDUCATION (Static) -->
+  <div class="section-title">EDUCATION</div>
+  <div class="item-block">
+    <div class="row-between">
+      <span><span class="bold">Mangalore Institute of Technology and Engineering</span> &nbsp; B.E. in Artificial Intelligence and Machine Learning</span>
+      <span class="bold">2022–2026</span>
+    </div>
+    <div>CGPA: 6.85/10.0</div>
+    <div class="row-between">
+      <span>Anand Ashram Composite PU College, Bhatkal (70%)</span>
+      <span>2020–2022</span>
+    </div>
+    <div class="row-between">
+      <span>Anand Ashram High School, Bhatkal (75%)</span>
+      <span>2017–2020</span>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE (Tailored bullets, fixed companies & duration) -->
+  <div class="section-title">EXPERIENCE</div>
+  {% for exp in tailored_experience %}
+  <div class="item-block">
+    <div class="row-between">
+      <span><span class="bold">{{ exp.role }}</span> &nbsp; <span class="italic">{{ exp.company }}</span></span>
+      <span class="bold">{{ exp.duration }}</span>
+    </div>
+    <ul>
+      {% for bullet in exp.bullets %}
+      <li>{{ bullet }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+
+  <!-- PROJECTS (Tailored Problem / Approach / Outcome & Tools) -->
+  <div class="section-title">PROJECTS</div>
+  {% for proj in tailored_projects %}
+  <div class="item-block">
+    <div>
+      <span class="bold">{{ proj.title }}</span>
+      {% if proj.url %}
+      <a class="project-link" href="{{ proj.url }}">{{ proj.url }}</a>
+      {% endif %}
+    </div>
+    <p class="p-line"><span class="bold">Problem:</span> {{ proj.problem }}</p>
+    <p class="p-line"><span class="bold">Approach:</span> {{ proj.approach }}</p>
+    <p class="p-line"><span class="bold">Outcome/Tools:</span> {{ proj.outcome_tools }}</p>
+  </div>
+  {% endfor %}
+
+  <!-- TECHNICAL SKILLS (4 exact categories) -->
+  <div class="section-title">TECHNICAL SKILLS</div>
+  <p class="p-line"><span class="bold">Languages:</span> {{ tailored_skills.languages }}</p>
+  <p class="p-line"><span class="bold">ML/DS Frameworks:</span> {{ tailored_skills.ml_ds_frameworks }}</p>
+  <p class="p-line"><span class="bold">Tools &amp; Platforms:</span> {{ tailored_skills.tools_platforms }}</p>
+  <p class="p-line"><span class="bold">Other:</span> {{ tailored_skills.other }}</p>
+
+  <!-- COURSES & CERTIFICATIONS (Static) -->
+  <div class="section-title">COURSES &amp; CERTIFICATIONS</div>
+  <div class="row-between">
+    <span>Python for Data Science and Machine Learning Bootcamp | The Complete Python Bootcamp: From Zero to Hero</span>
+    <span class="bold">Udemy</span>
+  </div>
+
+</body>
+</html>

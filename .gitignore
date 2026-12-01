@@ -1,0 +1,28 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+venv/
+
+# Secrets & Environment Variables
+.env
+*.env
+
+# Local Database & Generated Resumes
+*.db
+*.sqlite3
+output_resumes/
+output/
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+
+data/master_profile.json
